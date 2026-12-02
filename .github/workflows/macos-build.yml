@@ -1,0 +1,19 @@
+name: macOS VST3 build
+on:
+  workflow_dispatch:
+  push:
+    branches: [ main ]
+    paths: [ 'Source/**', 'CMakeLists.txt', '.github/workflows/macos-build.yml' ]
+jobs:
+  build:
+    runs-on: macos-14
+    steps:
+      - uses: actions/checkout@v4
+      - name: Configure
+        run: cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
+      - name: Build VST3
+        run: cmake --build build --config Release --target VocalStudioPro_VST3 --parallel 3
+      - uses: actions/upload-artifact@v4
+        with:
+          name: VocalStudioPro-macOS-VST3
+          path: build/VocalStudioPro_artefacts/Release/VST3/
